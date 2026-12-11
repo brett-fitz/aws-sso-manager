@@ -8,6 +8,8 @@ the [GitHub releases](https://github.com/brett-fitz/aws-sso-manager/releases).
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-11
+
 ### Fixed
 
 - The SAML sign-in browser ran with Chromium's sandbox disabled, because Playwright adds
