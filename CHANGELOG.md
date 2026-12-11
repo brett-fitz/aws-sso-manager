@@ -8,6 +8,12 @@ the [GitHub releases](https://github.com/brett-fitz/aws-sso-manager/releases).
 
 ## [Unreleased]
 
+### Fixed
+
+- The SAML sign-in browser ran with Chromium's sandbox disabled, because Playwright adds
+  `--no-sandbox` by default. Chrome showed an "unsupported command-line flag" warning. The
+  browser now keeps its sandbox on.
+
 ## [0.4.1] - 2026-11-16
 
 Supersedes 0.4.0, which was withdrawn from PyPI shortly after it was published. The changes
