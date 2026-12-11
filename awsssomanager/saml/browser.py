@@ -11,6 +11,7 @@ from contextlib import suppress
 import logging
 from pathlib import Path
 import time
+from typing import Any
 from urllib.parse import parse_qs
 
 from playwright.sync_api import Error as PlaywrightError
@@ -59,6 +60,27 @@ def _prepare_profile_dir(path: Path) -> None:
     # Holds the IdP's session cookies: user-only.
     path.mkdir(mode=_PROFILE_DIR_MODE, parents=True, exist_ok=True)
     path.chmod(_PROFILE_DIR_MODE)
+
+
+def _launch_options(browser: str) -> dict[str, Any]:
+    """Keyword arguments for ``launch_persistent_context``.
+
+    Playwright turns Chromium's sandbox off unless asked (it adds ``--no-sandbox`` so browsers start
+    inside CI containers). This window loads real web pages and its profile holds the IdP
+    session, so it keeps the sandbox on.
+
+    Args:
+        browser: Playwright channel, or ``chromium`` for the Playwright-bundled build.
+
+    Returns:
+        The launch options.
+    """
+    return {
+        "channel": None if browser == _BUNDLED_CHROMIUM else browser,
+        "headless": False,
+        "no_viewport": True,
+        "chromium_sandbox": True,
+    }
 
 
 def _launch_hint(browser: str, error: Exception) -> str:
@@ -110,10 +132,7 @@ def capture_saml_response(
     with sync_playwright() as playwright:
         try:
             context = playwright.chromium.launch_persistent_context(
-                str(user_data_dir),
-                channel=None if browser == _BUNDLED_CHROMIUM else browser,
-                headless=False,
-                no_viewport=True,
+                str(user_data_dir), **_launch_options(browser)
             )
         except PlaywrightError as error:
             raise BrowserLoginError(_launch_hint(browser, error)) from error

@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 import pytest
 
 from awsssomanager.saml.assertion import AWS_SAML_ENDPOINT_RE
-from awsssomanager.saml.browser import _launch_hint, extract_saml_response
+from awsssomanager.saml.browser import _launch_hint, _launch_options, extract_saml_response
 
 
 def test_extracts_saml_response_from_form_body() -> None:
@@ -48,3 +48,14 @@ def test_acs_pattern_rejects_lookalikes(url: str) -> None:
 def test_launch_hint_suggests_bundled_chromium() -> None:
     assert "saml.browser: chromium" in _launch_hint("chrome", RuntimeError("not found"))
     assert "saml.browser" not in _launch_hint("chromium", RuntimeError("not found"))
+
+
+@pytest.mark.parametrize(
+    ("browser", "channel"), [("chrome", "chrome"), ("msedge", "msedge"), ("chromium", None)]
+)
+def test_launch_options_keep_the_chromium_sandbox(browser: str, channel: str | None) -> None:
+    # Playwright disables Chromium's sandbox unless asked; the sign-in window must keep it.
+    options = _launch_options(browser)
+    assert options["chromium_sandbox"] is True
+    assert options["channel"] == channel
+    assert options["headless"] is False
