@@ -21,9 +21,9 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "boto3>=1.45.8",
+    "boto3>=1.45.11",
     "click>=8.5.1",
-    "coloredlogs>=15.0.1",
+    "coloredlogs>=15.0.2",
     "pyyaml>=6.0.5",
     "yamale>=6.1.0",
 ]
@@ -61,7 +61,7 @@ docs = [
     "mkdocs>=1.6.1",
     "mkdocs-material>=9.8.3",
     "mkdocs-minify-plugin>=0.8.0",
-    "mkdocs-table-reader-plugin>=4.0.2",
+    "mkdocs-table-reader-plugin>=4.0.3",
     "mkdocs-include-markdown-plugin>=7.3.2",
     "mkdocs-gen-files>=0.6.1",
     "mkdocs-literate-nav>=0.6.3",
